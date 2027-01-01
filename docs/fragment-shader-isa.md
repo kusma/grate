@@ -386,13 +386,9 @@ The barycentric interpolation weights are the MUL's results written to the "bary
 
 Both interpolation weights (bar0 and bar1) must be set before the varying fetch.
 
-#### Fragment w component
+#### Fragment coordinates
 
-The r4 register contains the perspective correct interpolated reciprocal clip-space w, scaled by 2^16. It is available to the first scheduled MFU instruction.
-
-#### Fragment z component
-
-The position export carries clip-space z and w in the z and w lanes of the linked row. Window-space depth is `(z / w) * depth_scale + depth_bias`, using the viewport's depth scale and bias.
+There are dedicated inputs for the fragment X and Y coordinates, but the Z and W coordinates need special treatment. The position export carries NDC Z and reciprocal clip-space W, which we can interpolate per pixel using two VAR1 instructions.
 
 ## TEX instruction word encoding
 
